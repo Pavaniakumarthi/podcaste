@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Podcasts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+    .Podcast{
+    background-image: url("./podcasts-bg.png");
+    background-size: cover;
+    background-position: center;    
+    height: 100vh;
+    width: 100%;    
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+    /* 🎧 Main Grid Layout */
+    .Podcast-Container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .Podcast-Episode {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .Podcast-Card {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .Podcast-Card:hover {
+      transform: translateY(-5px);
+    }
+
+    .Podcast-Card img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .Podcast-Card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    /* 🎬 Podcast Detail Pages (hidden by default) */
+    .podcast-page {
+      display: none;
+      max-width: 600px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .podcast-page:target {
+      display: block;
+    }
+
+    /* Hide main grid when any page is open */
+    .podcast-page:target ~ .Podcast-Container {
+      display: none;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
+
+    /* 🟦 Episode highlight system */
+    input[type="radio"] {
+      display: none;
+    }
+
+    label.episode {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      background-color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    label.episode img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    label.episode:hover {
+      background-color: #f5f5f5;
+    }
+
+    input[type="radio"]:checked + label {
+      border: 2px solid #007bff;
+      background-color: #e7f0ff;
+    }
+  </style>
+</head>
+<body>
+    <div class="Podcast"></div>
+
+  <!-- 🎧 Puri Jagannadh Podcast -->
+  <div class="podcast-page" id="puri">
+    <a href="#" class="back-link">← Back to Podcasts</a>
+    <h1>Puri Jagannadh Podcast</h1>
+    <div class="episode-list">
+      <input type="radio" id="puri1" name="puri">
+      <label for="puri1" class="episode">
+        <img src="./puri-jagannadh-img.png" alt="Episode 1">
+        <div>
+          <h3>Episode 1: The Journey Begins</h3>
+          <p>Explore how Puri Jagannadh started his career.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="puri2" name="puri">
+      <label for="puri2" class="episode">
+        <img src="./puri-jagannadh-img.png" alt="Episode 2">
+        <div>
+          <h3>Episode 2: Behind the Scenes</h3>
+          <p>Insights from his filmmaking journey.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="puri3" name="puri">
+      <label for="puri3" class="episode">
+        <img src="./puri-jagannadh-img.png" alt="Episode 3">
+        <div>
+          <h3>Episode 3: Life and Inspiration</h3>
+          <p>Puri talks about his inspirations and philosophy.</p>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- 🎧 Sadhguru Podcast -->
+  <div class="podcast-page" id="sadhguru">
+    <a href="#" class="back-link">← Back to Podcasts</a>
+    <h1>Sadhguru Podcast</h1>
+    <div class="episode-list">
+      <input type="radio" id="sadh1" name="sadhguru">
+      <label for="sadh1" class="episode">
+        <img src="./sadhguru-img.png" alt="Episode 1">
+        <div>
+          <h3>Episode 1: Inner Engineering</h3>
+          <p>Discover the path to self-transformation.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="sadh2" name="sadhguru">
+      <label for="sadh2" class="episode">
+        <img src="./sadhguru-img.png" alt="Episode 2">
+        <div>
+          <h3>Episode 2: The Power of Stillness</h3>
+          <p>Sadhguru explains how silence can change life.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="sadh3" name="sadhguru">
+      <label for="sadh3" class="episode">
+        <img src="./sadhguru-img.png" alt="Episode 3">
+        <div>
+          <h3>Episode 3: Life Beyond Logic</h3>
+          <p>Exploring the mystical and logical together.</p>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- 🎧 Tedx Podcast -->
+  <div class="podcast-page" id="tedx">
+    <a href="#" class="back-link">← Back to Podcasts</a>
+    <h1>Tedx Podcast</h1>
+    <div class="episode-list">
+      <input type="radio" id="tedx1" name="tedx">
+      <label for="tedx1" class="episode">
+        <img src="./tedx-img.png" alt="Episode 1">
+        <div>
+          <h3>Episode 1: Ideas Worth Spreading</h3>
+          <p>Stories that inspire global change.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="tedx2" name="tedx">
+      <label for="tedx2" class="episode">
+        <img src="./tedx-img.png" alt="Episode 2">
+        <div>
+          <h3>Episode 2: The Future of Innovation</h3>
+          <p>Tech talks from visionaries around the world.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="tedx3" name="tedx">
+      <label for="tedx3" class="episode">
+        <img src="./tedx-img.png" alt="Episode 3">
+        <div>
+          <h3>Episode 3: Thinking Different</h3>
+          <p>Exploring creativity and out-of-the-box ideas.</p>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- 🎧 Dr. Venkatesh Podcast -->
+  <div class="podcast-page" id="venkatesh">
+    <a href="#" class="back-link">← Back to Podcasts</a>
+    <h1>Dr. Venkatesh Podcast</h1>
+    <div class="episode-list">
+      <input type="radio" id="ven1" name="venkatesh">
+      <label for="ven1" class="episode">
+        <img src="./on-purpose-img.png" alt="Episode 1">
+        <div>
+          <h3>Episode 1: Health and Mind</h3>
+          <p>Understanding how mental and physical health connect.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="ven2" name="venkatesh">
+      <label for="ven2" class="episode">
+        <img src="./on-purpose-img.png" alt="Episode 2">
+        <div>
+          <h3>Episode 2: Mindful Living</h3>
+          <p>Practical tips to stay present in a fast world.</p>
+        </div>
+      </label>
+
+      <input type="radio" id="ven3" name="venkatesh">
+      <label for="ven3" class="episode">
+        <img src="./on-purpose-img.png" alt="Episode 3">
+        <div>
+          <h3>Episode 3: Happiness Habits</h3>
+          <p>How small daily habits can change your life.</p>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- 🌟 Main Podcast Grid -->
+  <div class="Podcast-Container">
+    <div class="Podcast-Episode">
+      <div class="Podcast-Card">
+        <a href="#puri">
+          <img src="./puri-jagannadh-img.png" alt="Puri Jagannadh">
+          <h2>Puri Jagannadh</h2>
+          <p>Episodes 30</p>
+        </a>
+      </div>
+
+      <div class="Podcast-Card">
+        <a href="#sadhguru">
+          <img src="./sadhguru-img.png" alt="Sadhguru">
+          <h2>Sadhguru</h2>
+          <p>Episodes 25</p>
+        </a>
+      </div>
+
+      <div class="Podcast-Card">
+        <a href="#tedx">
+          <img src="./tedx-img.png" alt="Tedx">
+          <h2>Tedx</h2>
+          <p>Episodes 15</p>
+        </a>
+      </div>
+
+      <div class="Podcast-Card">
+        <a href="#venkatesh">
+          <img src="./on-purpose-img.png" alt="Dr. Venkatesh">
+          <h2>Dr. Venkatesh</h2>
+          <p>Episodes 20</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
